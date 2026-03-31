@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ऑनलाइन कर भरणा | Online Tax Payment</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --primary-blue: #0066ff;
+            --secondary-bg: #fcfcfd;
+            --border-color: #e9ecef;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 20px 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 60px;
+        }
+
+        /* Grid Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 350px);
+            gap: 24px;
+            justify-content: center;
+            padding-bottom: 80px;
+        }
+
+        /* Minimalist Card Design */
+        .card {
+            background: var(--bg-color);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card:hover {
+            border-color: var(--primary-blue);
+            background-color: #f8faff;
+            transform: translateY(-4px);
+        }
+
+        /* Icon Style */
+        .icon-box {
+            font-size: 32px;
+            color: var(--primary-blue);
+            margin-bottom: 24px;
+            height: 64px;
+            width: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f7ff;
+            border-radius: 50%;
+        }
+
+        .card b {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .card span {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Tips Section (Minimal Box) */
+        .tips-container {
+            max-width: 724px;
+            margin: 0 auto 100px;
+            padding: 24px;
+            background: var(--secondary-bg);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .tips-container p {
+            margin: 0;
+            font-size: 14px;
+            color: #4b5563;
+        }
+
+        .tips-container strong {
+            color: var(--text-main);
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+                padding: 0 20px 60px;
+            }
+            .hero h1 { font-size: 1.8rem; }
+            .card { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="header"></div>
+
+    <main>
+        <section class="hero">
+            <h1>ऑनलाईन कर व इतर  पैसे भरणा सुविधा</h1>
+            <p>(आपले सर्व प्रकारचे पेमेंट आता सोप्या आणि सुरक्षित पद्धतीने ऑनलाईन करा)</p>
+            
+            <div class="main-grid">
+                <div class="card" onclick="window.location.href='property-tax.php'">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-house"></i>
+                    </div>
+                    <b>मालमत्ता कर</b>
+                    <span>Property Tax</span>
+                </div>
+
+                <div class="card" onclick="window.location.href='other-tax.php'">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+                    <b>इतर कर</b>
+                    <span>Other Taxes</span>
+                </div>
+            </div>
+
+            <div class="tips-container">
+                <p><strong>सूचना:</strong> कृपया पेमेंट करण्यापूर्वी सर्व तपशील पुन्हा तपासा. यशस्वी व्यवहारानंतर आपली डिजिटल पावती डाउनलोड करा.</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script>
+        // Efficient fetching
+        async function loadLayout() {
+            try {
+                const headerData = await fetch("header.html").then(res => res.text());
+                document.getElementById("header").innerHTML = headerData;
+                
+                const footerData = await fetch("footer.html").then(res => res.text());
+                document.getElementById("footer").innerHTML = footerData;
+            } catch (e) { console.error("Layout failed to load", e); }
+        }
+        loadLayout();
+    </script>
+</body>
+</html>
